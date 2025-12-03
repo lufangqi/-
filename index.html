@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我想你了</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+        .popup {
+            position: fixed;
+            padding: 25px;
+            background: pink;
+            border-radius: 10px;
+            font-family: "楷体", KaiTi, serif;
+            font-size: 22px;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 生成大量弹窗
+        function createPopups() {
+            const count = 100; // 弹窗数量
+            const screenWidth = window.innerWidth - 200;
+            const screenHeight = window.innerHeight - 100;
+            
+            for (let i = 0; i < count; i++) {
+                const popup = document.createElement('div');
+                popup.className = 'popup';
+                popup.textContent = '阳阳老公我想你了~';
+                
+                const x = Math.random() * screenWidth;
+                const y = Math.random() * screenHeight;
+                const delay = Math.random() * 2; // 随机动画延迟
+                const duration = 2 + Math.random() * 2; // 随机动画时长
+                
+                popup.style.left = x + 'px';
+                popup.style.top = y + 'px';
+                popup.style.animationDelay = delay + 's';
+                popup.style.animationDuration = duration + 's';
+                
+                document.body.appendChild(popup);
+            }
+        }
+
+        // 页面加载后生成弹窗
+        window.onload = createPopups;
+    </script>
+</body>
+</html>
